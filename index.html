@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The U.S. Virgin Islands Presentation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Define Tropical Color Palette */
+        :root {
+            --ocean-blue: #0077B6; /* Mid-blue */
+            --turquoise: #00B4D8; /* Light blue */
+            --sand: #F7E7CE; /* Light sand */
+            --coral: #F07167; /* Reddish-orange accent */
+            --deep-sea: #023E8A; /* Dark blue background */
+            --tropical-green: #38B000; /* Vibrant green */
+        }
+
+        /* Custom styles for a clean, professional, and tropical slide deck look */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--deep-sea); /* Deep Sea background */
+            overflow: hidden; 
+        }
+        .slide-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .slide {
+            flex: 0 0 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 4rem 8rem;
+            position: relative;
+            /* Vibrant new slide background */
+            background: linear-gradient(135deg, #E0F7FA 0%, #B2EBF2 100%); 
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3); /* Stronger shadow for floating effect */
+            border-left: 5px solid var(--ocean-blue);
+        }
+        .slide-content {
+            width: 100%;
+            max-width: 1400px;
+            height: 85%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .main-header {
+            font-size: 4rem;
+            font-weight: 900;
+            color: var(--deep-sea); /* Deep Blue Header */
+            margin-bottom: 1.5rem;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.15);
+        }
+        .slide-title {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--ocean-blue); /* Ocean Blue Title */
+            margin-bottom: 2.5rem;
+            border-bottom: 6px solid var(--coral); /* Coral accent line */
+            padding-bottom: 0.5rem;
+            display: inline-block;
+        }
+        .list-item {
+            font-size: 1.4rem;
+            margin-bottom: 0.8rem;
+            color: #374151;
+            line-height: 1.5;
+            list-style-type: none;
+        }
+        .list-item::before {
+            margin-right: 1rem;
+            color: var(--tropical-green);
+            font-weight: 600;
+        }
+        .navigation-button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: var(--coral);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 9999px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(240, 113, 103, 0.5); /* Coral glow */
+            transition: background-color 0.3s, transform 0.1s;
+            z-index: 10;
+        }
+        .navigation-button:hover {
+            background-color: var(--ocean-blue);
+            box-shadow: 0 4px 15px rgba(0, 119, 182, 0.4);
+            transform: translateY(-50%) scale(1.05);
+        }
+        #prev-button { left: 1.5rem; }
+        #next-button { right: 1.5rem; }
+
+        .data-box {
+            background-color: #FFFFFF; /* White background for contrast against the slide */
+            border: 2px solid var(--turquoise);
+            padding: 2rem;
+            border-radius: 20px; /* Highly rounded corners */
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.2s;
+        }
+        .data-box:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+        .data-box h3 {
+            font-weight: 700;
+            color: var(--deep-sea);
+            font-size: 1.3rem;
+            margin-bottom: 0.75rem;
+        }
+        /* Style for real images */
+        .image-container img {
+            object-fit: cover;
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .slide {
+                padding: 2rem 1rem;
+            }
+            .slide-content {
+                height: 90%;
+            }
+            .main-header {
+                font-size: 2.5rem;
+            }
+            .slide-title {
+                font-size: 1.8rem;
+                margin-bottom: 1rem;
+            }
+            .list-item {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="slide-container" class="slide-container">
+
+        <!-- Slide 1: Title & Status -->
+        <div class="slide" data-title="Title & Governance">
+            <div class="slide-content text-center">
+                <h1 class="main-header">The U.S. Virgin Islands</h1>
+                <h2 class="text-3xl font-light" style="color: var(--ocean-blue);">Paradise & Progress: A Caribbean Study</h2>
+                <div class="grid grid-cols-2 gap-8 text-left max-w-4xl mx-auto mt-12">
+                    <div class="data-box" style="border-color: var(--tropical-green);">
+                        <h3>Official Status</h3>
+                        <p class="text-xl font-bold" style="color: var(--deep-sea);">Organized, unincorporated U.S. Territory</p>
+                    </div>
+                    <div class="data-box" style="border-color: var(--coral);">
+                        <h3>Capital & Major Islands</h3>
+                        <p class="text-xl font-bold" style="color: var(--deep-sea);">Charlotte Amalie (St. Thomas), St. Croix, St. John</p>
+                    </div>
+                </div>
+                <!-- IMAGE 1: Scenic View of a Bay -->
+                <div class="mt-12 w-full max-w-5xl mx-auto image-container h-64 flex items-center justify-center rounded-2xl overflow-hidden shadow-xl">
+                    <img 
+                        src="uploaded:image_25b90c.png-66db07a0-196f-48e8-aabd-7c76eb4b5043" 
+                        alt="Scenic view of a tropical bay (likely Magens Bay)" 
+                        class="rounded-2xl object-cover w-full h-full"
+                    >
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Geography & Symbols -->
+        <div class="slide" data-title="Geography & Symbols">
+            <div class="slide-content">
+                <h2 class="slide-title">Location and Symbols</h2>
+                <div class="grid grid-cols-3 gap-8 mt-8 h-4/5">
+                    <div class="data-box col-span-1 flex flex-col justify-center" style="border-color: var(--tropical-green);">
+                        <h3 class="text-2xl" style="color: var(--tropical-green);">Territory Flag</h3>
+                        <div class="w-full flex-grow flex items-center justify-center rounded-lg overflow-hidden border-4 border-white shadow-md mt-4 image-container">
+                            <!-- IMAGE 2: USVI Flag -->
+                            <img 
+                                src="uploaded:image_25b947.png-8b54dc3b-b004-4a7f-9183-df89c7407805" 
+                                alt="Official Seal and Flag of the U.S. Virgin Islands" 
+                                class="object-contain w-full h-full p-2"
+                            >
+                        </div>
+                        <p class="text-base mt-4 text-gray-700">Established May 17, 1921</p>
+                    </div>
+                    <div class="data-box col-span-2 flex flex-col justify-center" style="border-color: var(--turquoise);">
+                        <h3 class="text-2xl" style="color: var(--turquoise);">Relative & Political Location</h3>
+                        <!-- IMAGE 3: Caribbean Map -->
+                        <div class="w-full flex-grow flex items-center justify-center rounded-lg overflow-hidden border-4 border-white shadow-md mt-4 image-container">
+                             <img 
+                                src="uploaded:image_25bc95.png-3c5c14ad-1b0e-471b-aaba-23a87a778506" 
+                                alt="Map showing the location of the USVI in the Caribbean Sea" 
+                                class="object-contain w-full h-full"
+                            >
+                        </div>
+                        <p class="text-base mt-4 text-gray-700">Located in the Caribbean, east of Puerto Rico.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Population Snapshot -->
+        <div class="slide" data-title="Population Snapshot">
+            <div class="slide-content">
+                <h2 class="slide-title">Population Snapshot</h2>
+                <div class="grid grid-cols-4 gap-8 mt-12 text-center">
+                    <div class="data-box" style="background-color: var(--turquoise); color: white;">
+                        <p class="text-6xl font-extrabold text-white">87,146</p>
+                        <h3 class="text-white">Total Population (2020)</h3>
+                        <p class="text-sm text-gray-100">(Rank: N/A, U.S. Territory)</p>
+                    </div>
+                    <div class="data-box" style="background-color: var(--ocean-blue); color: white;">
+                        <p class="text-6xl font-extrabold text-white">634</p>
+                        <h3 class="text-white">Density (per sq mi)</h3>
+                        <p class="text-sm text-gray-100">(Rank: N/A, U.S. Territory)</p>
+                    </div>
+                    <div class="data-box col-span-2 text-left" style="border-color: var(--coral); background-color: #FFFFFF;">
+                        <h3 class="text-2xl font-semibold mb-3 text-gray-800">Urban vs. Rural</h3>
+                        <div class="flex justify-around">
+                            <p class="text-4xl font-bold" style="color: var(--deep-sea);">Urban: <span class="text-6xl" style="color: var(--coral);">95.2%</span></p>
+                            <p class="text-4xl font-bold" style="color: var(--deep-sea);">Rural: <span class="text-6xl" style="color: var(--coral);">4.8%</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Demographics & Culture -->
+        <div class="slide" data-title="Demographics & Culture">
+            <div class="slide-content">
+                <h2 class="slide-title">Demographics & Culture</h2>
+                <div class="grid grid-cols-3 gap-8 mt-8">
+                    <div class="data-box" style="border-color: var(--tropical-green);">
+                        <h3 class="text-2xl" style="color: var(--tropical-green);">Ethnic Makeup (Top 3)</h3>
+                        <ul class="text-left mt-4">
+                            <li class="list-item !before:content-['🧑🏿']">Black/African American (71.4%)</li>
+                            <li class="list-item !before:content-['👨🏽']">Hispanic/Latino (17.4%)</li>
+                            <li class="list-item !before:content-['👨🏻']">White (10.9%)</li>
+                        </ul>
+                    </div>
+                    <div class="data-box" style="border-color: var(--sand); background-color: white;">
+                        <h3 class="text-2xl" style="color: var(--coral);">Top 3 Languages</h3>
+                        <ul class="text-left mt-4">
+                            <li class="list-item !before:content-['🇺🇸']">English (Official)</li>
+                            <li class="list-item !before:content-['🗣️']">Virgin Islands Creole English</li>
+                            <li class="list-item !before:content-['🇪🇸']">Spanish</li>
+                        </ul>
+                    </div>
+                    <div class="data-box" style="border-color: var(--coral);">
+                        <h3 class="text-2xl" style="color: var(--coral);">Top 3 Religions</h3>
+                        <ul class="text-left mt-4">
+                            <li class="list-item !before:content-['⛪']">Protestant (Various)</li>
+                            <li class="list-item !before:content-['🙏']">Roman Catholic</li>
+                            <li class="list-item !before:content-['🌟']">Other Christian/None</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Economic Health -->
+        <div class="slide" data-title="Economic Health">
+            <div class="slide-content flex items-center gap-12">
+                <div class="flex-1">
+                    <h2 class="slide-title">Economic Health</h2>
+                    <ul class="mt-6">
+                        <li class="list-item !before:content-['💸']">Gross Domestic Product (2022):approx-$4.3$ billion (Rank: N/A)</li>
+                        <li class="list-item !before:content-['💰']">Per Capita Income (2022 est.):approx-$26,200$ (Rank: Low vs. U.S. states)</li>
+                    </ul>
+                </div>
+                <div class="flex-1 data-box p-8" style="background-color: var(--turquoise); color: white;">
+                    <h3 class="text-3xl text-white mb-4">Important Industries</h3>
+                    <ul class="text-left">
+                        <li class="list-item !before:content-['🏖️'] !text-white">Tourism (Primary Driver)</li>
+                        <li class="list-item !before:content-['🛍️'] !text-white">Trade (Duty-Free Shopping)</li>
+                        <li class="list-item !before:content-['🚢'] !text-white">Services</li>
+                        <li class="list-item !before:content-['🥃'] !text-white">Rum Distilling</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Social Challenges -->
+        <div class="slide" data-title="Social Challenges">
+            <div class="slide-content text-center">
+                <h2 class="slide-title" style="border-bottom-color: var(--deep-sea);">Social Challenges</h2>
+                <div class="grid grid-cols-2 gap-12 mt-12">
+                    <div class="data-box" style="border-color: var(--coral); background-color: #FFFFFF;">
+                        <p class="text-6xl font-extrabold" style="color: var(--coral);">25.5%</p>
+                        <h3 class="text-2xl" style="color: var(--coral);">Poverty Level (2022 est.)</h3>
+                        <p class="text-lg text-red-600">(Rank: High vs. U.S. states)</p>
+                    </div>
+                    <div class="data-box" style="border-color: var(--deep-sea); background-color: #FFFFFF;">
+                        <h3 class="text-3xl" style="color: var(--deep-sea);">Crime Rate</h3>
+                        <p class="text-xl mt-2" style="color: var(--deep-sea);">Reports high rates of violent crime.</p>
+                        <p class="text-lg text-blue-600">(Rank: N/A vs. U.S. states)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Education Metrics -->
+        <div class="slide" data-title="Education Metrics">
+            <div class="slide-content flex items-center gap-12">
+                <div class="flex-1">
+                    <h2 class="slide-title">Education Metrics</h2>
+                    <ul>
+                        <li class="list-item !before:content-['🎓']">High School Graduation Rate (2021):approx 92.5% (Rank: N/A)</li>
+                        <li class="list-item !before:content-['📚']">Literacy Rate: Generally very high (Rank: N/A)</li>
+                        <li class="list-item !before:content-['📝']">ACT/SAT Scores: Tracked locally (Rank: N/A)</li>
+                    </ul>
+                </div>
+                <div class="flex-1 data-box p-8" style="background-color: var(--tropical-green); color: white;">
+                    <h3 class="text-3xl text-white mb-4">Top 3 Colleges</h3>
+                    <ol class="list-decimal pl-6 text-left">
+                        <li class="list-item !before:content-['🏫'] !text-white !text-xl">University of the Virgin Islands (UVI)</li>
+                        <li class="list-item !before:content-['⭐'] !text-white !text-xl">Strayer University</li>
+                        <li class="list-item !before:content-['🛠️'] !text-white !text-xl">VI Board of Career & Technical Education (VIBCTE)</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Landforms & Water -->
+        <div class="slide" data-title="Landforms & Water">
+            <div class="slide-content flex items-start gap-12">
+                <div class="flex-1">
+                    <h2 class="slide-title">Landforms & Water</h2>
+                    <h3 class="text-2xl font-semibold" style="color: var(--deep-sea);">Key Features</h3>
+                    <ul class="mt-4">
+                        <li class="list-item !before:content-['⛰️']">Two Major Landforms: Steep, Volcanic Ridges and Coastal Plains.</li>
+                        <li class="list-item !before:content-['🌊']">Two Major Bodies of Water: Caribbean Sea and Atlantic Ocean.</li>
+                        <li class="list-item !before:content-['💧']">No major rivers or lakes; water is obtained via desalinization and cisterns.</li>
+                    </ul>
+                </div>
+                <!-- IMAGE 4: Volcanic activity (representing volcanic ridges) -->
+                <div class="flex-1 image-container h-full flex items-center justify-center rounded-2xl overflow-hidden shadow-xl">
+                    <img 
+                        src="uploaded:image_25bcee.png-f9f60817-9f93-403d-9852-678347f45912" 
+                        alt="Image of a volcanic eruption representing the volcanic ridges of the islands" 
+                        class="rounded-2xl object-cover w-full h-full"
+                    >
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: Climate & Resources -->
+        <div class="slide" data-title="Climate & Resources">
+            <div class="slide-content flex items-center gap-12">
+                <div class="flex-1 data-box p-8" style="background-color: var(--ocean-blue); color: white;">
+                    <h3 class="text-3xl text-white mb-4">Climate & Vegetation</h3>
+                    <ul>
+                        <li class="list-item !before:content-['☀️'] !text-white">Tropical savanna climate (Aw).</li>
+                        <li class="list-item !before:content-['🌴'] !text-white">Tropical dry forest, coastal mangroves, palms.</li>
+                        <li class="list-item !before:content-['☔'] !text-white">Warm year-round; features a wet (hurricane) season.</li>
+                    </ul>
+                </div>
+                <div class="flex-1 data-box p-8" style="border-color: var(--coral);">
+                    <h3 class="text-3xl" style="color: var(--coral);">Top 3 Natural Resources</h3>
+                    <ol class="list-decimal pl-6 text-left">
+                        <li class="list-item !before:content-['⛱️'] !text-xl">Tourism/Beaches & Coral Reefs</li>
+                        <li class="list-item !before:content-['🐠'] !text-xl">Fisheries (Seafood)</li>
+                        <li class="list-item !before:content-['🪨'] !text-xl">Aggregate & Sand (Construction)</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10: Agriculture & Food -->
+        <div class="slide" data-title="Agriculture & Regional Food">
+            <div class="slide-content flex items-start gap-12">
+                <div class="flex-1 data-box p-8" style="border-color: var(--tropical-green);">
+                    <h3 class="text-3xl" style="color: var(--tropical-green);">Top 3 Agricultural Products</h3>
+                    <p class="text-lg italic mb-4 text-gray-700">Agriculture is small scale, mostly for local use. (Rank: N/A)</p>
+                    <ol class="list-decimal pl-6 text-left">
+                        <li class="list-item !before:content-['🐄'] !text-xl">Livestock/Poultry</li>
+                        <li class="list-item !before:content-['🌾'] !text-xl">Sorghum</li>
+                        <li class="list-item !before:content-['🍍'] !text-xl">Tropical Fruits and Vegetables</li>
+                    </ol>
+                </div>
+                <div class="flex-1 data-box p-8" style="background-color: var(--coral); color: white;">
+                    <h3 class="text-3xl text-white mb-4">Regional Foods</h3>
+                    <ul class="text-left">
+                        <li class="list-item !before:content-['🍚'] !text-white">Fungi: Cornmeal porridge with boiled fish.</li>
+                        <li class="list-item !before:content-['🥣'] !text-white">Callaloo: Soup (taro leaves, okra, seafood/meat).</li>
+                        <li class="list-item !before:content-['🐟'] !text-white">Saltfish: Dried, salted cod.</li>
+                    </ul>
+                    <!-- IMAGE 5: Callaloo/Soup Dish -->
+                    <div class="image-container h-24 mt-4 bg-gray-200 rounded-lg flex items-center justify-center overflow-hidden shadow-lg">
+                        <img 
+                            src="uploaded:image_25bd2c.png-e31678b0-eeb1-42dd-b45a-b8612d7d77d0" 
+                            alt="Traditional dish of Callaloo soup or similar vegetable stew" 
+                            class="rounded-xl object-cover w-full h-full"
+                        >
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 11: Tourism & Famous Faces -->
+        <div class="slide" data-title="Tourism & Famous Faces">
+            <div class="slide-content flex items-start gap-12">
+                <div class="flex-1 data-box p-8" style="border-color: var(--turquoise);">
+                    <h3 class="text-3xl" style="color: var(--turquoise);">Top Tourist Attractions</h3>
+                    <ol class="list-decimal pl-6 text-left">
+                        <li class="list-item !before:content-['🏞️'] !text-xl">Virgin Islands National Park (St. John)</li>
+                        <li class="list-item !before:content-['🏖️'] !text-xl">Magens Bay (St. Thomas)</li>
+                        <li class="list-item !before:content-['🤿'] !text-xl">Buck Island Reef National Monument (St. Croix)</li>
+                    </ol>
+                    <!-- IMAGE 6: Tropical Beach -->
+                    <div class="image-container h-32 mt-4 bg-gray-200 rounded-lg flex items-center justify-center overflow-hidden shadow-lg">
+                        <img 
+                            src="uploaded:image_25bff3.png-45cf8cbe-fd1a-4584-9130-9d621e73baa4" 
+                            alt="Tropical beach with white sand and turquoise water (likely Trunk Bay)" 
+                            class="rounded-xl object-cover w-full h-full"
+                        >
+                    </div>
+                </div>
+                <div class="flex-1 data-box p-8" style="border-color: var(--deep-sea);">
+                    <h3 class="text-3xl" style="color: var(--deep-sea);">Famous People</h3>
+                    <ul>
+                        <li class="list-item !before:content-['🏀']">Tim Duncan (St. Croix): NBA Hall of Famer (5x Champion).</li>
+                        <li class="list-item !before:content-['📸']">Hannah Davis (St. Thomas): Model and TV host.</li>
+                    </ul>
+                    <!-- IMAGE 7: Tim Duncan -->
+                    <div class="image-container h-32 mt-4 bg-gray-200 rounded-lg flex items-center justify-center overflow-hidden shadow-lg">
+                        <img 
+                            src="uploaded:image_25c037.jpg-d67f516a-ba00-47ec-b207-b619e33b8b51" 
+                            alt="Photo of NBA Hall of Famer Tim Duncan" 
+                            class="rounded-xl object-cover w-full h-full"
+                        >
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 12: Major Issue & Solutions -->
+        <div class="slide" data-title="Major Issue & Solutions">
+            <div class="slide-content flex items-center gap-12">
+                <div class="flex-1">
+                    <h2 class="slide-title" style="color: var(--coral); border-bottom-color: var(--coral);">Major Issue: Fragile Infrastructure</h2>
+                    <div class="data-box p-6 mt-6" style="border-color: var(--coral); background-color: #FFFFFF;">
+                        <h3 class="text-2xl" style="color: var(--coral);">Cause(s)</h3>
+                        <ol class="list-decimal pl-6 text-left">
+                            <li class="list-item !before:content-['🌪️'] !text-lg">Severe damage from Hurricanes (Irma/Maria).</li>
+                            <li class="list-item !before:content-['⛽'] !text-lg">High dependency on expensive, imported diesel fuel.</li>
+                            <li class="list-item !before:content-['📉'] !text-lg">Decades of insufficient capital investment.</li>
+                        </ol>
+                    </div>
+                </div>
+                <div class="flex-1 data-box p-6" style="border-color: var(--tropical-green); background-color: #FFFFFF;">
+                    <h3 class="text-3xl" style="color: var(--tropical-green);">Possible Solutions</h3>
+                    <ul class="text-left">
+                        <li class="list-item !before:content-['☀️']">Renewable Energy: Deploy solar/wind to reduce fuel costs.</li>
+                        <li class="list-item !before:content-['🏗️']">Grid Hardening: Move key power lines underground.</li>
+                        <li class="list-item !before:content-['⚡']">Microgrids: Implement localized power systems for resiliency.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 13: Fun Facts & Personal Take -->
+        <div class="slide" data-title="Fun Facts & Personal Take">
+            <div class="slide-content flex items-center gap-12">
+                <div class="flex-1 data-box p-8" style="background-color: var(--turquoise); color: white;">
+                    <h3 class="text-3xl text-white mb-4">Fun Facts</h3>
+                    <ul>
+                        <li class="list-item !before:content-['🚗'] !text-white">They drive on the left (U.S. territory exception).</li>
+                        <li class="list-item !before:content-['💵'] !text-white">Purchased from Denmark in 1917 for $25 million.</li>
+                    </ul>
+                </div>
+                <div class="flex-1 data-box p-8" style="border-color: var(--ocean-blue);">
+                    <h3 class="text-3xl" style="color: var(--ocean-blue);">Personal Reflection</h3>
+                    <p class="text-xl my-2 font-semibold">Vacation is ideal due to unmatched beauty (beaches, sailing).</p>
+                    <p class="text-xl my-2 font-semibold">Living presents challenges (high cost, hurricane risk).</p>
+                    <p class="text-lg font-bold mt-4" style="color: var(--coral);">Most Important: Balancing tourism with critical infrastructure needs.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 14: The Five Essentials -->
+        <div class="slide" data-title="The Five Essentials">
+            <div class="slide-content text-center">
+                <h2 class="slide-title">The Five Essential Things to Know</h2>
+                <ol class="list-decimal pl-12 text-center mt-8 inline-block">
+                    <li class="list-item !text-2xl !mb-4 !before:content-['🇺🇸']">It is a U.S. Territory. (Why: Explains political status)</li>
+                    <li class="list-item !text-2xl !mb-4 !before:content-['🗺️']">The Main Islands are St. Thomas, St. John, and St. Croix. (Why: Provides basic geography)</li>
+                    <li class="list-item !text-2xl !mb-4 !before:content-['✈️']">Tourism is the Primary Economic Driver. (Why: Key economic fact)</li>
+                    <li class="list-item !text-2xl !mb-4 !before:content-['🚦']">They Drive on the Left. (Why: Essential, unique fun fact for visitors)</li>
+                    <li class="list-item !text-2xl !mb-4 !before:content-['📈']">It has a High Cost of Living. (Why: Crucial social and economic factor)</li>
+                </ol>
+                <div class="flex justify-center mt-8">
+                    <!-- IMAGE 8: Sailboat -->
+                    <div class="image-container w-1/3 h-40 mx-4 bg-gray-200 rounded-2xl flex items-center justify-center overflow-hidden shadow-xl">
+                        <img 
+                            src="uploaded:image_25c091.png-10f3a68e-1542-4205-97fb-fe98b1365d16" 
+                            alt="Catamaran sailboat in tropical turquoise water" 
+                            class="rounded-xl object-cover w-full h-full"
+                        >
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Navigation Buttons -->
+    <button id="prev-button" class="navigation-button">&#9664;</button>
+    <button id="next-button" class="navigation-button">&#9654;</button>
+
+    <!-- Slide Logic -->
+    <script>
+        const slideContainer = document.getElementById('slide-container');
+        const slides = document.querySelectorAll('.slide');
+        const prevButton = document.getElementById('prev-button');
+        const nextButton = document.getElementById('next-button');
+        let currentSlide = 0;
+        const totalSlides = slides.length;
+
+        function updateSlidePosition() {
+            slideContainer.style.transform = `translateX(-${currentSlide * 100}vw)`;
+            // Update button visibility/state
+            prevButton.disabled = currentSlide === 0;
+            nextButton.disabled = currentSlide === totalSlides - 1;
+            prevButton.style.opacity = currentSlide === 0 ? '0.3' : '1';
+            nextButton.style.opacity = currentSlide === totalSlides - 1 ? '0.3' : '1';
+        }
+
+        function goToSlide(index) {
+            if (index >= 0 && index < totalSlides) {
+                currentSlide = index;
+                updateSlidePosition();
+            }
+        }
+
+        // Event Listeners for buttons
+        nextButton.addEventListener('click', () => goToSlide(currentSlide + 1));
+        prevButton.addEventListener('click', () => goToSlide(currentSlide - 1));
+
+        // Keyboard navigation (Arrow keys)
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'ArrowRight' || event.key === ' ') {
+                goToSlide(currentSlide + 1);
+            } else if (event.key === 'ArrowLeft') {
+                goToSlide(currentSlide - 1);
+            }
+        });
+
+        // Initialize position
+        updateSlidePosition();
+    </script>
+</body>
+</html>
